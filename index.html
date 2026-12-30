@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIA — 3D Virtual Museum</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top Header HUD -->
+  <header class="hud-header">
+    <div class="brand">
+      <span class="brand-tag">VIRTUAL GALLERY</span>
+      <h1>AETHERIA MUSEUM</h1>
+    </div>
+    <div class="header-actions">
+      <button id="btn-change-char" class="btn-glass">Change Avatar</button>
+      <button id="btn-tour" class="btn-glass">
+        <span class="dot"></span> Guided Tour
+      </button>
+      <button id="btn-reset" class="btn-glass">Reset View</button>
+    </div>
+  </header>
+
+  <!-- Exhibit Navigation Bar -->
+  <nav class="exhibit-nav" id="exhibit-nav">
+    <!-- Populated by JS -->
+  </nav>
+
+  <!-- Live Museum Chat Box -->
+  <div class="chat-box" id="chat-box">
+    <div class="chat-header">💬 Museum Live Chat</div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Type a message..." maxlength="120" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Tablet Virtual Joystick -->
+  <div class="joystick-base" id="joystick-base">
+    <div class="joystick-knob" id="joystick-knob"></div>
+  </div>
+
+  <!-- Controls Hint -->
+  <div class="controls-hint">
+    <span><kbd>↑ ↓</kbd> / <kbd>W S</kbd> Walk</span>
+    <span><kbd>← →</kbd> / <kbd>A D</kbd> Turn</span>
+    <span><kbd>Drag</kbd> Look</span>
+    <span><kbd>Click</kbd> Inspect</span>
+  </div>
+
+  <!-- Exhibit Info Modal / Plaque -->
+  <aside class="plaque-panel hidden" id="plaque-panel">
+    <button class="plaque-close" id="plaque-close" aria-label="Close">&times;</button>
+    <div class="plaque-category" id="plaque-category">CATEGORY</div>
+    <h2 class="plaque-title" id="plaque-title">Exhibit Title</h2>
+    <div class="plaque-meta" id="plaque-meta">Era • Material</div>
+    <p class="plaque-desc" id="plaque-desc">Description goes here.</p>
+  </aside>
+
+  <!-- Character Setup Screen (2-Step Wizard) -->
+  <div class="setup-overlay" id="setup-overlay">
+    <div class="setup-card">
+      <span class="brand-tag">WELCOME TO AETHERIA</span>
+
+      <!-- Step 1: Name, Google Login & Gender -->
+      <div id="setup-step-1">
+        <h2>Visitor Details</h2>
+        <button type="button" id="btn-google-login" class="btn-google">
+          <span>G</span> Continue with Google
+        </button>
+        <div class="divider"><span>or enter manually</span></div>
+        <div class="form-group">
+          <label for="player-name">Enter Your Name</label>
+          <input type="text" id="player-name" placeholder="Enter your name..." maxlength="16" value="Explorer" />
+        </div>
+        <input type="hidden" id="player-email" value="" />
+        <div class="form-group">
+          <label>Select Gender</label>
+          <div class="gender-toggle">
+            <button type="button" class="gender-btn active" data-gender="male">Male</button>
+            <button type="button" class="gender-btn" data-gender="female">Female</button>
+          </div>
+        </div>
+        <button id="btn-next-step" class="btn-enter">Next: Choose Character →</button>
+      </div>
+
+      <!-- Step 2: Choose Character -->
+      <div id="setup-step-2" style="display: none;">
+        <h2>Choose Your Character</h2>
+        <div class="form-group">
+          <div class="style-grid" id="style-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <button id="btn-back-step" class="gender-btn" style="flex: 1;">← Back</button>
+          <button id="btn-enter-museum" class="btn-enter" style="flex: 2; margin-top: 0;">Enter Museum</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Device Notice (Desktop & Tablet Only) -->
+  <div class="mobile-notice" id="mobile-notice">
+    <div class="mobile-notice-card">
+      <span class="brand-tag">AETHERIA 3D MUSEUM</span>
+      <h2>Desktop or Tablet Recommended</h2>
+      <p>Please open this 3D Virtual Museum on a <strong>System (Desktop/Laptop)</strong> or <strong>Tablet</strong> for the best experience.</p>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Entering Aetheria Museum...</p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
